@@ -1,7 +1,15 @@
+const BoundingBox = {
+  a: '',
+  b: '',
+  c: '',
+  d: ''
+}
+
 const City = {
    lat: "",
    lon: "",
-   name: ""
+   name: "", 
+   boundingBox: BoundingBox,
 }
 
 var map = L.map("map").setView([17.385044, 78.486671], 13);
@@ -19,11 +27,18 @@ async function SearchCity() {
  
   try {
     const response = await FetchCity(apiUrl);
-   
+    console.log(response[0]);
     City.lat = response[0].lat;
     City.lon = response[0].lon;
     City.name = response[0].name;
+   
+    let [a, b, c, d] = response[0].boundingbox.map(Number);
+    City.boundingBox = { a, b, c, d };
+    console.log(City.boundingBox);
 
+    let bounds = [[a, c], [b, d]];
+    
+    L.rectangle(bounds, {color: "#ff7800", weight: 1}).addTo(map);
     map.setView([City.lat, City.lon], 13);
     
   } catch (error) {
