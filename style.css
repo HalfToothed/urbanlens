@@ -1,1 +1,11 @@
-#map { height: 97vh; }
+
+html, body {
+margin: 0;
+height: 100%;
+background: black;
+}
+#map {
+width: 100%;
+height: 100%;
+background: black;
+}
